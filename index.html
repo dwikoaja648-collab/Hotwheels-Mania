@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotwheels Mania - Marketplace & Komunitas Spesialis Diecast</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS v4 CDN -->
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style type="text/tailwindcss">
+        @theme {
+            --color-hw-navy: #004F9F;
+            --color-hw-navy-dark: #123456;
+            --color-hw-orange: #FF6B00;
+            --color-hw-red: #FF1E00;
+            --color-hw-light: #F8FAFC;
+            --font-heading: 'Oswald', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+        
+        body {
+            font-family: var(--font-body);
+        }
+        
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: var(--font-heading);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-hw-navy); 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-hw-navy-dark); 
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+
+    <!-- NAVBAR -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-5">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <a href="#home" class="flex items-center gap-2 group">
+                <i data-lucide="flame" class="w-8 h-8 text-hw-orange transition-transform group-hover:scale-110"></i>
+                <span id="nav-brand" class="text-2xl font-bold tracking-tight font-heading text-white transition-colors duration-300">
+                    Hotwheels <span class="text-hw-orange">Mania</span>
+                </span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8">
+                <ul class="flex items-center gap-6">
+                    <li><a href="#home" class="nav-link text-sm font-medium transition-colors hover:text-hw-orange text-gray-200">Home</a></li>
+                    <li><a href="#about" class="nav-link text-sm font-medium transition-colors hover:text-hw-orange text-gray-200">About</a></li>
+                    <li><a href="#features" class="nav-link text-sm font-medium transition-colors hover:text-hw-orange text-gray-200">Features</a></li>
+                    <li><a href="#collections" class="nav-link text-sm font-medium transition-colors hover:text-hw-orange text-gray-200">Collections</a></li>
+                    <li><a href="#faq" class="nav-link text-sm font-medium transition-colors hover:text-hw-orange text-gray-200">FAQ</a></li>
+                    <li><a href="#contact" class="nav-link text-sm font-medium transition-colors hover:text-hw-orange text-gray-200">Contact</a></li>
+                </ul>
+                <a href="#collections" class="bg-hw-orange hover:bg-hw-red text-white px-6 py-2 rounded-full font-bold transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                    Mulai Berburu
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 transition-colors">
+                <i data-lucide="menu" id="menu-icon" class="text-white transition-colors duration-300"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 right-0 bg-white shadow-xl border-t border-gray-100 py-4 px-4 flex flex-col gap-4">
+            <ul class="flex flex-col gap-2">
+                <li><a href="#home" class="mobile-link block text-gray-800 font-medium hover:text-hw-orange hover:bg-hw-light px-4 py-3 rounded-lg transition-colors">Home</a></li>
+                <li><a href="#about" class="mobile-link block text-gray-800 font-medium hover:text-hw-orange hover:bg-hw-light px-4 py-3 rounded-lg transition-colors">About</a></li>
+                <li><a href="#features" class="mobile-link block text-gray-800 font-medium hover:text-hw-orange hover:bg-hw-light px-4 py-3 rounded-lg transition-colors">Features</a></li>
+                <li><a href="#collections" class="mobile-link block text-gray-800 font-medium hover:text-hw-orange hover:bg-hw-light px-4 py-3 rounded-lg transition-colors">Collections</a></li>
+                <li><a href="#faq" class="mobile-link block text-gray-800 font-medium hover:text-hw-orange hover:bg-hw-light px-4 py-3 rounded-lg transition-colors">FAQ</a></li>
+                <li><a href="#contact" class="mobile-link block text-gray-800 font-medium hover:text-hw-orange hover:bg-hw-light px-4 py-3 rounded-lg transition-colors">Contact</a></li>
+            </ul>
+            <a href="#collections" class="mobile-link bg-hw-orange text-white text-center px-6 py-3 rounded-full font-bold shadow-md w-full mt-2">
+                Mulai Berburu
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="./public/images/hero.webp" alt="Hotwheels Racing" class="w-full h-full object-cover object-center" onerror="this.src='./images/hero.webp'">
+                <div class="absolute inset-0 bg-hw-navy-dark/80 mix-blend-multiply"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-hw-navy-dark/90 via-transparent to-transparent"></div>
+            </div>
+
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="max-w-3xl">
+                    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold text-white mb-6 font-heading leading-tight transition-all duration-1000 translate-y-0 opacity-100">
+                        Temukan Hotwheels Impianmu, <span class="text-hw-orange">Koleksi Tanpa Batas!</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-gray-200 mb-10 max-w-2xl leading-relaxed">
+                        Marketplace spesialis pertama yang mempertemukan kolektor dan penjual Hotwheels langka dengan harga yang paling adil.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#collections" class="bg-hw-orange hover:bg-hw-red text-white px-8 py-4 rounded-full font-bold text-center transition-all shadow-[0_0_20px_rgba(255,107,0,0.4)] hover:shadow-[0_0_30px_rgba(255,30,0,0.6)] transform hover:-translate-y-1 text-lg flex-1 sm:flex-none">
+                            Jelajahi Koleksi
+                        </a>
+                        <a href="#contact" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white px-8 py-4 rounded-full font-bold text-center transition-all hover:border-white text-lg flex-1 sm:flex-none">
+                            Jual Koleksimu
+                        </a>
+                    </div>
+
+                    <div class="mt-16 grid grid-cols-3 gap-6 border-t border-white/20 pt-8 max-w-2xl">
+                        <div>
+                            <p class="text-3xl sm:text-4xl font-bold font-heading text-hw-orange">10k+</p>
+                            <p class="text-sm text-gray-300 mt-1">Koleksi Tersedia</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl sm:text-4xl font-bold font-heading text-hw-orange">100%</p>
+                            <p class="text-sm text-gray-300 mt-1">Khusus Diecast</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl sm:text-4xl font-bold font-heading text-hw-orange">Aman</p>
+                            <p class="text-sm text-gray-300 mt-1">Transaksi Terpercaya</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-hw-navy-dark mb-6 font-heading">
+                        Dari Kolektor, <span class="text-hw-orange">Untuk Kolektor</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-hw-orange mx-auto mb-8 rounded-full"></div>
+                    
+                    <p class="text-lg text-gray-600 leading-relaxed mb-8">
+                        Hotwheels Mania adalah rumah digital bagi pecinta diecast skala 1:64, menyatukan <em>passion</em> dari sekadar berburu menjadi ajang kumpul solid. Berawal dari keresahan founder yang kesulitan cari varian Datsun Bluebird secara lokal, sehingga tercetus membuat sentral market spesifik hobi ini.
+                    </p>
+
+                    <p class="text-lg text-gray-600 leading-relaxed mb-16">
+                        Kami adalah platform yang berfokus melindungi kepentingan kolektor asli. Edukatif, Aman, dan Spesialis.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="p-8 bg-hw-light rounded-2xl border border-gray-100 hover:shadow-lg transition-shadow">
+                            <div class="text-4xl font-bold text-hw-navy mb-2 font-heading">10,000+</div>
+                            <div class="text-gray-600 font-medium">Koleksi Tersedia</div>
+                        </div>
+                        <div class="p-8 bg-hw-light rounded-2xl border border-gray-100 hover:shadow-lg transition-shadow">
+                            <div class="text-4xl font-bold text-hw-navy mb-2 font-heading">5,000+</div>
+                            <div class="text-gray-600 font-medium">Kolektor Aktif</div>
+                        </div>
+                        <div class="p-8 bg-hw-light rounded-2xl border border-gray-100 hover:shadow-lg transition-shadow">
+                            <div class="text-4xl font-bold text-hw-navy mb-2 font-heading">5+ Tahun</div>
+                            <div class="text-gray-600 font-medium">Pengalaman di Toys</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section id="features" class="py-24 bg-hw-light">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-hw-navy-dark mb-4 font-heading">
+                        Layanan <span class="text-hw-orange">& Fitur Unggulan</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-hw-orange mx-auto mb-6 rounded-full"></div>
+                    <p class="text-gray-600 text-lg">
+                        Ekosistem terlengkap untuk memaksimalkan pengalaman berburu Hotwheels Anda.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature Card -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group transform hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-hw-light rounded-xl flex items-center justify-center mb-6 group-hover:bg-hw-orange group-hover:text-white text-hw-navy transition-colors">
+                            <i data-lucide="list-filter" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-hw-navy-dark mb-3 font-heading">Katalog Terstruktur Spesifik</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Filter berdasarkan seri, tahun rilis, dan kelangkaan. Hemat waktu scroll, langsung dapat model yang dituju.</p>
+                        <a href="#" class="text-hw-orange font-semibold hover:text-hw-red flex items-center gap-2 group-hover:gap-3 transition-all">Coba Filter <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                    <!-- Feature Card -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group transform hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-hw-light rounded-xl flex items-center justify-center mb-6 group-hover:bg-hw-orange group-hover:text-white text-hw-navy transition-colors">
+                            <i data-lucide="message-circle" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-hw-navy-dark mb-3 font-heading">Fitur Negosiasi Langsung</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Diskusi harga (Nego) secara langsung dengan pemilik asli. Mencapai win-win solution bersama.</p>
+                        <a href="#" class="text-hw-orange font-semibold hover:text-hw-red flex items-center gap-2 group-hover:gap-3 transition-all">Cara Nego <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                    <!-- Feature Card -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group transform hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-hw-light rounded-xl flex items-center justify-center mb-6 group-hover:bg-hw-orange group-hover:text-white text-hw-navy transition-colors">
+                            <i data-lucide="badge-check" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-hw-navy-dark mb-3 font-heading">Trusted Seller Mark</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Penilaian dan reputasi penjual yang ketat. Menjauhkan end-user dari praktek penipuan berkedok PO.</p>
+                        <a href="#" class="text-hw-orange font-semibold hover:text-hw-red flex items-center gap-2 group-hover:gap-3 transition-all">Lihat Seller <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                    <!-- Feature Card -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group transform hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-hw-light rounded-xl flex items-center justify-center mb-6 group-hover:bg-hw-orange group-hover:text-white text-hw-navy transition-colors">
+                            <i data-lucide="radar" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-hw-navy-dark mb-3 font-heading">Radar Kolektor (Wishlist)</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Simpan mobil incaran dan dapet notifikasi saat barang mendarat di katalog. Masuk daftar antrean first dibs.</p>
+                        <a href="#" class="text-hw-orange font-semibold hover:text-hw-red flex items-center gap-2 group-hover:gap-3 transition-all">Buat Radar <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                    <!-- Feature Card -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group transform hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-hw-light rounded-xl flex items-center justify-center mb-6 group-hover:bg-hw-orange group-hover:text-white text-hw-navy transition-colors">
+                            <i data-lucide="calendar-days" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-hw-navy-dark mb-3 font-heading">Update Hype & Rilisan</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Jadwal informasi case rilisan dari luar negeri. Selalu up-to-date untuk perburuan di toko ritel.</p>
+                        <a href="#" class="text-hw-orange font-semibold hover:text-hw-red flex items-center gap-2 group-hover:gap-3 transition-all">Cek Kalender <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                    <!-- Feature Card -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group transform hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-hw-light rounded-xl flex items-center justify-center mb-6 group-hover:bg-hw-orange group-hover:text-white text-hw-navy transition-colors">
+                            <i data-lucide="book-open" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-hw-navy-dark mb-3 font-heading">Edukasi Casting & Harga</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Informasi base price/harga wajar sebuah diecast agar tidak over-price. Melindungi casual buyer saat bertransaksi.</p>
+                        <a href="#" class="text-hw-orange font-semibold hover:text-hw-red flex items-center gap-2 group-hover:gap-3 transition-all">Cek Panduan <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLLECTIONS -->
+        <section id="collections" class="py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-hw-navy-dark mb-4 font-heading">
+                        Eksplorasi <span class="text-hw-orange">Koleksi Teratas</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-hw-orange mx-auto mb-6 rounded-full"></div>
+                    <p class="text-gray-600 text-lg">
+                        Temukan berbagai macam kelas diecast Hotwheels sesuai dengan target buruan Anda.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Collection Card 1 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group flex flex-col hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="relative h-56 overflow-hidden bg-gray-100">
+                            <img src="./public/images/mainline.webp" alt="Hotwheels Mainline" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.src='./images/mainline.webp'">
+                            <div class="absolute top-4 right-4 bg-hw-navy text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Starter</div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-hw-navy-dark mb-2 font-heading">Hotwheels Mainline</h3>
+                            <p class="text-sm text-hw-orange mb-4 font-bold tracking-wide">Target: Anak-anak, Pemula Kasual</p>
+                            <p class="text-gray-600 mb-8 flex-grow leading-relaxed">Seri rilisan global reguler, paling banyak di pasaran. Harga retail bersahabat, cocok untuk anak & koleksi massal.</p>
+                            <button class="w-full bg-hw-light text-hw-navy hover:bg-hw-orange hover:text-white border border-gray-200 hover:border-hw-orange font-bold py-3 rounded-xl transition-colors shadow-sm">Jelajahi Mainline</button>
+                        </div>
+                    </div>
+                    <!-- Collection Card 2 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group flex flex-col hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="relative h-56 overflow-hidden bg-gray-100">
+                            <img src="./public/images/premium.webp" alt="Premium & Car Culture" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.src='./images/premium.webp'">
+                            <div class="absolute top-4 right-4 bg-hw-navy text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Popular</div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-hw-navy-dark mb-2 font-heading">Premium & Car Culture</h3>
+                            <p class="text-sm text-hw-orange mb-4 font-bold tracking-wide">Target: Kolektor Menengah</p>
+                            <p class="text-gray-600 mb-8 flex-grow leading-relaxed">Kualitas bahan metal/metal, base besi, dipadu dengan ban karet (Real Riders). Detail presisi, pantas dipajang.</p>
+                            <button class="w-full bg-hw-light text-hw-navy hover:bg-hw-orange hover:text-white border border-gray-200 hover:border-hw-orange font-bold py-3 rounded-xl transition-colors shadow-sm">Jelajahi Premium</button>
+                        </div>
+                    </div>
+                    <!-- Collection Card 3 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group flex flex-col hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="relative h-56 overflow-hidden bg-gray-100">
+                            <img src="./public/images/sth.webp" alt="Super Treasure Hunt" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.src='./images/sth.webp'">
+                            <div class="absolute top-4 right-4 bg-hw-navy text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Rare</div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-hw-navy-dark mb-2 font-heading">Super Treasure Hunt ($TH)</h3>
+                            <p class="text-sm text-hw-orange mb-4 font-bold tracking-wide">Target: Hardcore Collector</p>
+                            <p class="text-gray-600 mb-8 flex-grow leading-relaxed">Kelas elit dari mainline berbalut cat khusus (Spectraflame) dan ban karet. Simbol gengsi dan sarana investasi.</p>
+                            <button class="w-full bg-hw-light text-hw-navy hover:bg-hw-orange hover:text-white border border-gray-200 hover:border-hw-orange font-bold py-3 rounded-xl transition-colors shadow-sm">Berburu Rarity!</button>
+                        </div>
+                    </div>
+                    <!-- Collection Card 4 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 group flex flex-col hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="relative h-56 overflow-hidden bg-gray-100">
+                            <img src="./public/images/rlc.webp" alt="RLC Exclusive" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.src='./images/rlc.webp'">
+                            <div class="absolute top-4 right-4 bg-hw-navy text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Exclusive</div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-bold text-hw-navy-dark mb-2 font-heading">RLC Exclusive</h3>
+                            <p class="text-sm text-hw-orange mb-4 font-bold tracking-wide">Target: Sultan Collector</p>
+                            <p class="text-gray-600 mb-8 flex-grow leading-relaxed">Produksi berkuota sangat ketat (numbered) dari pabrik khusus member. Kepuasan puncak dalam mengarsip diecast.</p>
+                            <button class="w-full bg-hw-light text-hw-navy hover:bg-hw-orange hover:text-white border border-gray-200 hover:border-hw-orange font-bold py-3 rounded-xl transition-colors shadow-sm">RLC Market</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section id="testimonial" class="py-24 bg-hw-navy-dark text-white relative overflow-hidden">
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-hw-navy blur-3xl opacity-50"></div>
+            <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-hw-orange blur-3xl opacity-20"></div>
+
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 font-heading">
+                        Apa Kata <span class="text-hw-orange">Mereka?</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-hw-orange mx-auto mb-6 rounded-full"></div>
+                    <p class="text-gray-300 text-lg">
+                        Bergabunglah dengan ribuan kolektor dan penjual yang sudah membuktikan kemudahan transaksi di Hotwheels Mania.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Testi 1 -->
+                    <div class="bg-white/5 backdrop-blur-md border border-white/10 p-8 rounded-2xl shadow-xl hover:bg-white/10 transition-colors">
+                        <div class="flex gap-1 mb-6">
+                            <i data-lucide="star" class="w-5 h-5 fill-hw-orange text-hw-orange"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-hw-orange text-hw-orange"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-hw-orange text-hw-orange"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-hw-orange text-hw-orange"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-hw-orange text-hw-orange"></i>
+                        </div>
+                        <p class="text-gray-200 text-lg italic mb-8 leading-relaxed">
+                            "Website dewa! Berbulan-bulan nyari Datsun 510 Pink malah ketemunya disini dengan Seller yang gampang di nego tipis."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-hw-orange rounded-full flex items-center justify-center text-xl font-bold font-heading text-white">B</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Bagas</h4>
+                                <p class="text-sm text-gray-400">Kolektor Hardcore</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testi 2 -->
+                    <div class="bg-white/5 backdrop-blur-md border border-white/10 p-8 rounded-2xl shadow-xl hover:bg-white/10 transition-colors">
+                        <div class="flex gap-1 mb-6">
+                            <i data-lucide="star" class="w-5 h-5 fill-hw-orange text-hw-orange"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-hw-orange text-hw-orange"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-hw-orange text-hw-orange"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-hw-orange text-hw-orange"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-hw-orange text-hw-orange"></i>
+                        </div>
+                        <p class="text-gray-200 text-lg italic mb-8 leading-relaxed">
+                            "Lebih nyaman jualan disini, user base-nya orang berduit yang sadar value barang langka. Bye-bye penawar sadis afgan."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-hw-orange rounded-full flex items-center justify-center text-xl font-bold font-heading text-white">A</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Arya</h4>
+                                <p class="text-sm text-gray-400">Penjual Spesialis</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testi 3 -->
+                    <div class="bg-white/5 backdrop-blur-md border border-white/10 p-8 rounded-2xl shadow-xl hover:bg-white/10 transition-colors">
+                        <div class="flex gap-1 mb-6">
+                            <i data-lucide="star" class="w-5 h-5 fill-hw-orange text-hw-orange"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-hw-orange text-hw-orange"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-hw-orange text-hw-orange"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-hw-orange text-hw-orange"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-hw-orange text-hw-orange"></i>
+                        </div>
+                        <p class="text-gray-200 text-lg italic mb-8 leading-relaxed">
+                            "Anak saya rewel minta mobil Batman warna hitam, pas buka web ini ketik Batman, langsung keluar hasilnya. Nggak perlu pusing."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-hw-orange rounded-full flex items-center justify-center text-xl font-bold font-heading text-white">S</div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">Bunda Sarah</h4>
+                                <p class="text-sm text-gray-400">Casual/Moms</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="py-24 bg-hw-light">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-hw-navy-dark mb-4 font-heading">
+                        Pertanyaan <span class="text-hw-orange">Populer</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-hw-orange mx-auto mb-6 rounded-full"></div>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-4">
+                    <!-- FAQ items inserted by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="py-20 bg-hw-orange relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, #000 10px, #000 20px);"></div>
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-6 font-heading leading-tight drop-shadow-md">
+                        Terlalu Lama Mainanmu Tertutup Debu di Lemari?
+                    </h2>
+                    <p class="text-xl text-white/90 mb-10 leading-relaxed">
+                        Jadikan koleksi usangmu pundi-pundi rupiah. Temukan pembeli fanatik yang siap menebus sisa diecastmu dengan harga idaman!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#contact" class="bg-white text-hw-orange hover:bg-gray-100 px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 inline-block">Mulai Jual Sekarang!</a>
+                        <a href="#contact" class="bg-transparent hover:bg-white/10 text-white border-2 border-white px-8 py-4 rounded-full font-bold text-lg transition-all inline-block">Cari Penilaian Harga</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="py-24 bg-white relative">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-hw-navy-dark mb-4 font-heading">
+                        Hubungi <span class="text-hw-orange">Kami</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-hw-orange mx-auto mb-6 rounded-full"></div>
+                    <p class="text-gray-600 text-lg">
+                        Ada pertanyaan atau ingin bertransaksi? Isi form di bawah ini dan admin kami akan segera menghubungi Anda via WhatsApp.
+                    </p>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-12 max-w-6xl mx-auto">
+                    <!-- Contact Info -->
+                    <div class="lg:w-1/3 space-y-8">
+                        <div class="bg-hw-light p-8 rounded-2xl border border-gray-100">
+                            <h3 class="text-2xl font-bold text-hw-navy-dark mb-6 font-heading">Informasi Admin</h3>
+                            <div class="space-y-6">
+                                <div class="flex gap-4">
+                                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-hw-orange shadow-sm shrink-0">
+                                        <i data-lucide="map-pin" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-hw-navy-dark">Kantor Pusat</h4>
+                                        <p class="text-gray-600">Hotwheels Mania HQ,<br/>Jakarta Selatan</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-hw-orange shadow-sm shrink-0">
+                                        <i data-lucide="clock" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-hw-navy-dark">Jam Operasional</h4>
+                                        <p class="text-gray-600">09:00 - 17:00 (Fast Respon)</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-hw-orange shadow-sm shrink-0">
+                                        <i data-lucide="phone" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-hw-navy-dark">WhatsApp</h4>
+                                        <p class="text-gray-600">+62 811-HW-MANIA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form -->
+                    <div class="lg:w-2/3">
+                        <form id="waForm" class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-hw-navy-dark mb-2">Nama Lengkap *</label>
+                                    <input type="text" id="waName" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-hw-orange focus:ring-2 focus:ring-hw-orange/20 outline-none transition-all bg-gray-50 focus:bg-white" placeholder="Masukkan nama Anda">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-hw-navy-dark mb-2">Nomor WhatsApp *</label>
+                                    <input type="tel" id="waPhone" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-hw-orange focus:ring-2 focus:ring-hw-orange/20 outline-none transition-all bg-gray-50 focus:bg-white" placeholder="Contoh: 08123456789">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-hw-navy-dark mb-2">Email</label>
+                                    <input type="email" id="waEmail" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-hw-orange focus:ring-2 focus:ring-hw-orange/20 outline-none transition-all bg-gray-50 focus:bg-white" placeholder="Untuk invoice (opsional)">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-hw-navy-dark mb-2">Kebutuhan</label>
+                                    <select id="waNeed" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-hw-orange focus:ring-2 focus:ring-hw-orange/20 outline-none transition-all bg-gray-50 focus:bg-white">
+                                        <option>Beli Koleksi</option>
+                                        <option>Jual Koleksi</option>
+                                        <option>Lapor Seller</option>
+                                        <option>Titip PO</option>
+                                        <option>Tanya</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-8">
+                                <label class="block text-sm font-bold text-hw-navy-dark mb-2">Pesan / Detail Mainan</label>
+                                <textarea id="waMessage" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-hw-orange focus:ring-2 focus:ring-hw-orange/20 outline-none transition-all bg-gray-50 focus:bg-white resize-none" placeholder="Contoh: Saya mau jual Civic EG ori tahun 2018..."></textarea>
+                            </div>
+
+                            <button type="submit" id="waSubmitBtn" class="w-full py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-2 transition-all bg-hw-orange hover:bg-hw-red text-white shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                                Kirim Permintaan Sekarang <i data-lucide="send" class="w-5 h-5"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-hw-navy-dark text-white pt-20 pb-10 border-t-4 border-hw-orange">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <a href="#home" class="flex items-center gap-2 mb-6">
+                        <i data-lucide="flame" class="w-8 h-8 text-hw-orange"></i>
+                        <span class="text-2xl font-bold tracking-tight font-heading">Hotwheels <span class="text-hw-orange">Mania</span></span>
+                    </a>
+                    <p class="text-gray-400 leading-relaxed mb-6">Pitstop digital paling ngebut untuk para pencinta, pemburu, dan pesulap cuan miniatur skala 1:64 kesayangan.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-hw-orange transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-hw-orange transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-hw-orange transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6 font-heading text-white">Quick Links</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#home" class="hover:text-hw-orange transition-colors">Home</a></li>
+                        <li><a href="#features" class="hover:text-hw-orange transition-colors">Features</a></li>
+                        <li><a href="#about" class="hover:text-hw-orange transition-colors">About</a></li>
+                        <li><a href="#collections" class="hover:text-hw-orange transition-colors">Collections</a></li>
+                        <li><a href="#contact" class="hover:text-hw-orange transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6 font-heading text-white">Layanan</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#collections" class="hover:text-hw-orange transition-colors">Beli Item Langka</a></li>
+                        <li><a href="#contact" class="hover:text-hw-orange transition-colors">Jual Item Koleksi</a></li>
+                        <li><a href="#faq" class="hover:text-hw-orange transition-colors">Price Guide</a></li>
+                        <li><a href="#" class="hover:text-hw-orange transition-colors">Event Lelang</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6 font-heading text-white">Bantuan</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#" class="hover:text-hw-orange transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-hw-orange transition-colors">Trading Terms & Guidelines</a></li>
+                        <li><a href="#faq" class="hover:text-hw-orange transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-400 text-sm">
+                <p>© 2026 Hotwheels Mania. All Rights is Under Collector's Community.</p>
+                <div class="flex items-center gap-2">
+                    <span>Made with <i data-lucide="flame" class="w-4 h-4 inline text-hw-orange"></i> by Hotwheels Mania Team</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navBrand = document.getElementById('nav-brand');
+        const menuIcon = document.getElementById('menu-icon');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-sm', 'py-3');
+                navbar.classList.remove('bg-transparent', 'py-5');
+                navBrand.classList.replace('text-white', 'text-hw-navy-dark');
+                menuIcon.classList.replace('text-white', 'text-hw-navy-dark');
+                navLinks.forEach(link => {
+                    link.classList.replace('text-gray-200', 'text-gray-700');
+                });
+            } else {
+                navbar.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-sm', 'py-3');
+                navbar.classList.add('bg-transparent', 'py-5');
+                navBrand.classList.replace('text-hw-navy-dark', 'text-white');
+                menuIcon.classList.replace('text-hw-navy-dark', 'text-white');
+                navLinks.forEach(link => {
+                    link.classList.replace('text-gray-700', 'text-gray-200');
+                });
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // FAQ Accordion Data & Render
+        const faqs = [
+            { q: 'Bagaimana cara membeli di website Hotwheels Mania?', a: "Temukan koleksi dari tab 'Collections', klik itemnya, lalu gunakan tombol 'Nego/Beli' untuk terhubung pada penjual/Admin kami." },
+            { q: 'Apakah bisa Request/PO (Pre-Order) item yang tidak ada di etalase?', a: 'Sangat bisa. Gunakan menu form Contact dan cantumkan Model yang kamu inginkan.' },
+            { q: 'Bagaimana garansi keamanan transaksinya?', a: 'Pembelian disarankan menggunakan layanan Rekber atau Cash On Delivery (COD) atas kesepahaman antar kedua pihak dari platform ini.' },
+            { q: 'Apa bedanya Mainline dengan Premium & $TH?', a: 'Mainline adalah rilisan standar, Premium berbodi full metal dengan ban karet. Sementara $TH adalah varian langka (Secret Rare) sisipan diantara mainline.' },
+            { q: 'Apakah saya bisa menitipkan jualan saya di web ini?', a: 'Bisa! Isi form di bagian "Contact" dengan memilih menu kebutuhan "Jual Koleksi".' },
+            { q: 'Apakah ada garansi kerusakan Box/Blister?', a: 'Penjual diwajibkan menulis kondisi (Mint, Near Mint, Card kerut). Harap selesaikan permintaan foto detail tambahan dengan penjual sebelum akad bayar.' }
+        ];
+
+        const faqContainer = document.querySelector('#faq .space-y-4');
+        faqs.forEach((faq, index) => {
+            const faqHtml = `
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm transition-all duration-300">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" data-index="${index}">
+                        <span class="font-bold text-hw-navy-dark text-lg pr-8">${faq.q}</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-6 h-6 text-hw-orange transition-transform duration-300 flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-6 overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0">
+                        <p class="text-gray-600 leading-relaxed border-t border-gray-100 pt-4 pb-5">
+                            ${faq.a}
+                        </p>
+                    </div>
+                </div>
+            `;
+            faqContainer.insertAdjacentHTML('beforeend', faqHtml);
+        });
+        
+        lucide.createIcons(); // Re-init icons for dynamic content
+
+        const faqBtns = document.querySelectorAll('.faq-btn');
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('.faq-icon');
+                
+                // Toggle active
+                if (content.classList.contains('max-h-0')) {
+                    // Close others
+                    document.querySelectorAll('.faq-content').forEach(c => {
+                        c.classList.remove('max-h-48', 'opacity-100');
+                        c.classList.add('max-h-0', 'opacity-0');
+                    });
+                    document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotate-180'));
+                    
+                    // Open clicked
+                    content.classList.remove('max-h-0', 'opacity-0');
+                    content.classList.add('max-h-48', 'opacity-100');
+                    icon.classList.add('rotate-180');
+                } else {
+                    content.classList.add('max-h-0', 'opacity-0');
+                    content.classList.remove('max-h-48', 'opacity-100');
+                    icon.classList.remove('rotate-180');
+                }
+            });
+        });
+
+        // WhatsApp Form Handler
+        const waForm = document.getElementById('waForm');
+        waForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('waName').value;
+            const phone = document.getElementById('waPhone').value;
+            const email = document.getElementById('waEmail').value;
+            const need = document.getElementById('waNeed').value;
+            const message = document.getElementById('waMessage').value;
+
+            if(!name || !phone) return;
+
+            const text = `Halo Admin Hotwheels Mania!\n\nNama: ${name}\nKebutuhan: ${need}\nEmail: ${email}\n\nPesan: ${message}`;
+            const waUrl = `https://wa.me/628114962642?text=${encodeURIComponent(text)}`;
+            window.open(waUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
